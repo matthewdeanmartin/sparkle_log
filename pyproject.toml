@@ -39,6 +39,11 @@ sparkle_log = 'sparkle_log.__main__:main'
 
 [dependency-groups]
 dev = [
+    # Called by make targets and scripts; CI used to install these with pipx.
+    "isort",
+    "black",
+    "coderoller",
+
     "dont-be-lazy>=0.1.2",
     "pydoc-fork>=3.0.0",
 
