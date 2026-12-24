@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sparkle Log | CPU and memory sparklines for Python logs</title>
+    <meta
+      name="description"
+      content="Plot CPU, memory and drive usage in Python log lines with sparkle_log. See sample output and add periodic metrics with a decorator or context manager."
+    />
+    <link rel="canonical" href="https://matthewdeanmartin.github.io/sparkle_log/" />
+    <link rel="icon" href="mark.svg" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <meta property="og:title" content="Sparkle Log | CPU and memory sparklines for Python logs" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://matthewdeanmartin.github.io/sparkle_log/" />
+    <meta
+      property="og:description"
+      content="Plot CPU, memory and drive usage in Python log lines with sparkle_log. See sample output and add periodic metrics with a decorator or context manager."
+    />
+    <meta property="og:image" content="https://matthewdeanmartin.github.io/sparkle_log/preview.png" />
+    <meta property="og:image:alt" content="Sparkle Log | CPU and memory sparklines for Python logs" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareSourceCode",
+        "name": "sparkle_log",
+        "url": "https://matthewdeanmartin.github.io/sparkle_log/",
+        "description": "Plot CPU, memory and drive usage in Python log lines with sparkle_log. See sample output and add periodic metrics with a decorator or context manager.",
+        "programmingLanguage": "Python",
+        "codeRepository": "https://github.com/matthewdeanmartin/sparkle_log",
+        "sameAs": "https://pypi.org/project/sparkle-log/",
+        "author": { "@type": "Person", "name": "Matthew Dean Martin" }
+      }
+    </script>
+    <link rel="stylesheet" href="homepage.css" />
+    <script>
+      const root = document.documentElement;
+      try {
+        for (const key of ["theme", "mode"])
+          root.dataset[key] = localStorage.getItem("sparkle_log:" + key) || "";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <strong
+        ><svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M4 33v-8m8 8V15m8 18V6m8 27V20m8 13V10" /></svg
+        >sparkle_log</strong
+      >
+      <nav aria-label="Project">
+        <a href="https://github.com/matthewdeanmartin/sparkle_log#usage">Guide</a
+        ><a href="https://github.com/matthewdeanmartin/sparkle_log">GitHub</a>
+      </nav>
+      <div hidden id="display">
+        <label
+          >Theme
+          <select id="theme">
+            <option value="default">Pulse</option>
+            <option value="alt">Solar</option>
+          </select></label
+        >
+        <label
+          >Mode
+          <select id="mode">
+            <option value="auto">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main id="main">
+      <section class="split">
+        <div>
+          <small>sparkle_log &nbsp; / &nbsp; Python logging</small>
+          <h1>See the spike<br /><em>in the log.</em></h1>
+          <p>
+            Write CPU, memory and drive usage as tiny charts between your application messages. Line up a
+            burst of activity with the function that was running.
+          </p>
+        </div>
+        <pre><code>pip install sparkle_log</code></pre>
+      </section>
+      <figure>
+        <figcaption>Sample output · CPU usage (%)</figcaption>
+        <div class="wave" aria-hidden="true">
+          <i style="height: 8%"></i><i style="height: 14%"></i><i style="height: 13%"></i
+          ><i style="height: 19%"></i><i style="height: 24%"></i><i style="height: 22%"></i
+          ><i style="height: 21%"></i><i style="height: 15%"></i><i style="height: 22%"></i
+          ><i style="height: 34%"></i><i style="height: 37%"></i><i style="height: 30%"></i
+          ><i style="height: 25%"></i><i style="height: 23%"></i><i style="height: 21%"></i
+          ><i style="height: 38%"></i><i style="height: 57%"></i><i style="height: 62%"></i
+          ><i style="height: 55%"></i><i style="height: 47%"></i><i style="height: 39%"></i
+          ><i style="height: 60%"></i><i style="height: 84%"></i><i style="height: 100%"></i
+          ><i style="height: 85%"></i><i style="height: 77%"></i><i style="height: 68%"></i
+          ><i style="height: 50%"></i><i style="height: 39%"></i><i style="height: 32%"></i
+          ><i style="height: 28%"></i><i style="height: 23%"></i><i style="height: 25%"></i
+          ><i style="height: 34%"></i><i style="height: 32%"></i><i style="height: 30%"></i
+          ><i style="height: 24%"></i><i style="height: 23%"></i><i style="height: 20%"></i
+          ><i style="height: 16%"></i><i style="height: 20%"></i><i style="height: 24%"></i
+          ><i style="height: 15%"></i><i style="height: 11%"></i><i style="height: 8%"></i
+          ><i style="height: 7%"></i><i style="height: 11%"></i><i style="height: 9%"></i>
+        </div>
+        <code
+          >INFO &nbsp; CPU : % | <span aria-hidden="true">▆▁█▄▃▃▁</span> | min, mean, max (1, 2.6,
+          5)</code
+        >
+      </figure>
+      <section class="split">
+        <div>
+          <h2>Watch one function</h2>
+          <p>
+            Enable INFO logging and set a sampling interval in seconds. This example watches CPU and
+            memory during a 20-second wait.
+          </p>
+          <p>
+            To measure just one block, use
+            <a href="https://github.com/matthewdeanmartin/sparkle_log#usage">MetricsLoggingContext</a>
+            inside the function.
+          </p>
+        </div>
+        <pre><code>import logging
+import time
+import sparkle_log
+
+logging.basicConfig(level=logging.INFO)
+
+@sparkle_log.monitor_metrics_on_call(
+    ("cpu", "memory"), interval=5
+)
+def wait():
+    time.sleep(20)
+
+wait()</code></pre>
+      </section>
+    </main>
+    <footer>
+      <a href="https://pypi.org/project/sparkle-log/">PyPI</a
+      ><a href="https://github.com/matthewdeanmartin/sparkle_log/tree/main/docs">Project notes</a
+      ><a href="https://github.com/matthewdeanmartin/sparkle_log">GitHub</a
+      ><a href="sitemap.xml">Sitemap</a>
+    </footer>
+    <script>
+      for (const key of ["theme", "mode"]) {
+        const input = document.getElementById(key);
+        if (root.dataset[key]) input.value = root.dataset[key];
+        input.onchange = () => {
+          root.dataset[key] = input.value;
+          try {
+            localStorage.setItem("sparkle_log:" + key, input.value);
+          } catch {}
+        };
+      }
+      document.getElementById("display").hidden = false;
+    </script>
+  </body>
+</html>
