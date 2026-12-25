@@ -1,5 +1,7 @@
 # sparkle_log
 
+[Product page](https://matthewdeanmartin.github.io/sparkle_log/)
+
 Write a spark line graph of CPU, Memory, etc to the python log
 
 ```text

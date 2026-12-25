@@ -29,6 +29,8 @@ dependencies = [
 ]
 
 [project.urls]
+Documentation = "https://github.com/matthewdeanmartin/sparkle_log#readme"
+Homepage = "https://matthewdeanmartin.github.io/sparkle_log/"
 "Bug Tracker" = "https://github.com/matthewdeanmartin/sparkle_log/issues"
 "Change Log" = "https://github.com/matthewdeanmartin/sparkle_log/blob/main/CHANGELOG.md"
 
